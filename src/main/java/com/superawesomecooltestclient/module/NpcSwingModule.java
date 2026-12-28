@@ -9,7 +9,7 @@ import net.minecraft.util.hit.EntityHitResult;
 /** Queues the vanilla attack key while a player NPC is directly under the crosshair. */
 public class NpcSwingModule extends Module {
 	public NpcSwingModule() {
-		super("npc_swing", "NPC Swing", "Clicks at player NPCs when your sword is ready (singleplayer)");
+		super("npc_swing", "Triggerbot");
 	}
 
 	public void tick(MinecraftClient client) {

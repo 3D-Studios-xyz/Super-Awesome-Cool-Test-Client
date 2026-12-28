@@ -17,7 +17,7 @@ public class HighlighterModule extends Module {
 	public boolean rainbow = false;
 
 	public HighlighterModule() {
-		super("highlighter", "Highlighter", "Outlines loaded players through walls");
+		super("highlighter", "ESP");
 	}
 
 	@Override

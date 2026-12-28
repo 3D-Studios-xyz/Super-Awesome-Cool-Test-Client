@@ -25,6 +25,8 @@ public final class Config {
 			if (root.has("saturation")) h.saturation = root.get("saturation").getAsFloat();
 			if (root.has("brightness")) h.brightness = root.get("brightness").getAsFloat();
 			if (root.has("rainbow")) h.rainbow = root.get("rainbow").getAsBoolean();
+			if (root.has("auto_crystal_rate")) Modules.AUTO_CRYSTAL.rate =
+					Math.max(1, Math.min(20, root.get("auto_crystal_rate").getAsInt()));
 		} catch (Exception e) {
 			SuperAwesomeCoolTestClient.LOGGER.warn("Could not load config", e);
 		}
@@ -38,6 +40,7 @@ public final class Config {
 		root.addProperty("saturation", h.saturation);
 		root.addProperty("brightness", h.brightness);
 		root.addProperty("rainbow", h.rainbow);
+		root.addProperty("auto_crystal_rate", Modules.AUTO_CRYSTAL.rate);
 		try {
 			Files.writeString(FILE, new GsonBuilder().setPrettyPrinting().create().toJson(root));
 		} catch (Exception e) {

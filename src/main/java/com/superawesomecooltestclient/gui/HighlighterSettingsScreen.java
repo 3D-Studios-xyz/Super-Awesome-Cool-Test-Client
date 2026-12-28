@@ -17,7 +17,7 @@ public class HighlighterSettingsScreen extends PanelScreen {
 	private int dragging = -1;
 
 	public HighlighterSettingsScreen(Screen parent) {
-		super("Highlighter Settings");
+		super("ESP Settings");
 		this.parent = parent;
 	}
 
@@ -43,8 +43,8 @@ public class HighlighterSettingsScreen extends PanelScreen {
 
 	@Override
 	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+		beginReveal(context);
 		drawPanel(context);
-		context.fill(left + WIDTH - 36, top + 10, left + WIDTH - 12, top + 22, accent());
 
 		for (int i = 0; i < 3; i++) {
 			int y = sliderY(i);
@@ -59,7 +59,7 @@ public class HighlighterSettingsScreen extends PanelScreen {
 						i == 2 ? t : i == 0 ? 1f : module.brightness);
 				context.fill(left + BAR_X + px, y + 2, left + BAR_X + px + 1, y + 12, 0xFF000000 | rgb);
 			}
-			int knob = left + BAR_X + (int) (value(i) * BAR_W);
+			int knob = left + BAR_X + Math.round(animate("color" + i, value(i)) * BAR_W);
 			context.fill(knob - 3, y - 1, knob + 3, y + 15, 0x885B9BFF);
 			context.fill(knob - 2, y, knob + 2, y + 14, TEXT);
 		}
@@ -73,6 +73,7 @@ public class HighlighterSettingsScreen extends PanelScreen {
 
 		button(context, mouseX, mouseY, left + 12, "Reset color");
 		button(context, mouseX, mouseY, left + WIDTH - 108, "Back");
+		endReveal(context);
 	}
 
 	private void button(DrawContext context, int mouseX, int mouseY, int x, String label) {

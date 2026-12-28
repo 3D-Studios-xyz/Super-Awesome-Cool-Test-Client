@@ -23,6 +23,8 @@ public class SuperAwesomeCoolTestClientClient implements ClientModInitializer {
 				GLFW.GLFW_KEY_RIGHT_ALT,
 				KeyBinding.Category.create(SuperAwesomeCoolTestClient.id("main"))));
 
+		// Queue crystal input before vanilla handles input in this tick.
+		ClientTickEvents.START_CLIENT_TICK.register(Modules.AUTO_CRYSTAL::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			Modules.NPC_SWING.tick(client);
 			while (openGui.wasPressed()) {
